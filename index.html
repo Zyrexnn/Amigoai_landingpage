@@ -1,0 +1,358 @@
+
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo AI: Sahabat Belajarmu</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Spline (keep your 3D brain!) -->
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.42/build/spline-viewer.js"></script>
+
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: rgba(255,255,255,0.04);
+      --card-border: rgba(255,255,255,0.08);
+    }
+    html, body { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--bg); }
+
+    /* glass + subtle animations */
+    .glass { background: var(--card); border: 1px solid var(--card-border); backdrop-filter: blur(16px); }
+    .shadow-soft { box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+
+    /* keyframes from your original */
+    @keyframes fadeIn { from { opacity:0; transform: translateY(20px);} to {opacity:1; transform: translateY(0);} }
+    @keyframes fadeInScale { from { opacity:0; transform: scale(.96);} to {opacity:1; transform: scale(1);} }
+    @keyframes slideInLeft { from { opacity:0; transform: translateX(-50px);} to {opacity:1; transform: translateX(0);} }
+    .animate-fade-in { opacity:0; animation: fadeIn .8s ease-out forwards; }
+    .animate-fade-in-scale { opacity:0; animation: fadeInScale .8s ease-out forwards; }
+    .animate-slide-in-left { opacity:0; animation: slideInLeft .8s ease-out forwards; }
+
+    .delay-200 { animation-delay: 200ms; } .delay-400 { animation-delay: 400ms; }
+    .delay-600 { animation-delay: 600ms; } .delay-800 { animation-delay: 800ms; }
+    .delay-1000 { animation-delay: 1000ms; } .delay-1200 { animation-delay: 1200ms; }
+
+    /* Spline container sizing (kept & improved responsiveness) */
+    .spline-container { width: 100%; max-width: 1000px; height: clamp(360px, 60vh, 640px); margin: auto; }
+    spline-viewer { width: 100%; height: 100%; }
+
+    /* gradient text helper */
+    .grad-text { background: linear-gradient(90deg, #22d3ee, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  </style>
+</head>
+<body class="text-gray-200 overflow-x-hidden">
+
+  <!-- BACKGROUND ORBS -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute top-[-20%] left-[-20%] w-[420px] h-[420px] bg-purple-600/30 rounded-full blur-3xl animate-pulse"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[520px] h-[520px] bg-blue-500/30 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+    <div class="absolute top-[30%] right-[15%] w-[320px] h-[320px] bg-teal-500/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 4s;"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 backdrop-blur-md border-b border-white/10 bg-black/30">
+    <nav class="mx-auto max-w-7xl px-6 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <span class="text-2xl font-extrabold grad-text">Amigo AI</span>
+        <span class="text-xs text-white/60 hidden md:block">Sahabat Belajarmu</span>
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#features" class="hover:text-white/90 text-white/70">Fitur</a>
+        <a href="#benefits" class="hover:text-white/90 text-white/70">Keunggulan</a>
+        <a href="#pricing" class="hover:text-white/90 text-white/70">Harga</a>
+        <a href="#faq" class="hover:text-white/90 text-white/70">FAQ</a>
+      </div>
+      <a href="https://amigo-ai-one.vercel.app/" target="_blank"
+         class="bg-gradient-to-r from-purple-500 to-blue-500 text-white px-4 py-2 rounded-xl font-semibold shadow-soft hover:scale-105 transition-transform">
+        💬 Mulai Chat
+      </a>
+    </nav>
+  </header>
+
+  <main id="home" class="mx-auto max-w-7xl px-6">
+
+    <!-- HERO with Spline brain kept -->
+    <section class="grid lg:grid-cols-2 gap-10 items-center py-12 md:py-16">
+      <div class="animate-slide-in-left">
+        <div class="inline-flex items-center gap-2 glass px-3 py-1 rounded-full text-xs text-white/80 mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Baru! Mode belajar interaktif
+        </div>
+        <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">
+          Belajar lebih <span class="grad-text">cepat</span> & <span class="grad-text">cerdas</span> dengan Amigo AI
+        </h1>
+        <p class="mt-4 text-white/80 max-w-xl">
+          Chatbot AI untuk pelajar, mahasiswa, dan guru: tanya apa pun, minta rangkuman, bikin soal, atau bantu riset—24/7.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="https://amigo-ai-one.vercel.app/" target="_blank"
+             class="bg-gradient-to-r from-purple-500 to-blue-500 text-white px-6 py-3 rounded-xl font-semibold shadow-soft hover:scale-105 transition-transform">
+            🚀 Mulai Chat Sekarang
+          </a>
+          <a href="#features" class="px-6 py-3 rounded-xl border border-white/15 text-white/90 hover:bg-white/5 transition-colors">
+            Lihat Fitur
+          </a>
+        </div>
+        <div class="mt-6 flex items-center gap-4 text-xs text-white/60">
+          <div class="flex -space-x-2">
+            <img alt="avatar" class="w-7 h-7 rounded-full border border-white/10" src="https://i.pravatar.cc/40?img=12">
+            <img alt="avatar" class="w-7 h-7 rounded-full border border-white/10" src="https://i.pravatar.cc/40?img=22">
+            <img alt="avatar" class="w-7 h-7 rounded-full border border-white/10" src="https://i.pravatar.cc/40?img=32">
+          </div>
+          <span>Dipercaya 5.000+ pelajar & pendidik</span>
+        </div>
+      </div>
+
+      <div class="spline-container animate-fade-in delay-400">
+        <!-- KEEPING your Spline 3D brain -->
+        <spline-viewer url="https://prod.spline.design/2oE2EtUs8Ig-xLS5/scene.splinecode"></spline-viewer>
+      </div>
+    </section>
+
+    <!-- FEATURE GRID (improved visuals) -->
+    <section id="features" class="py-12 md:py-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-cyan-300 mb-10" data-aos="fade-up">Fitur Unggulan</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card -->
+        <div class="glass rounded-xl p-6 hover:bg-white/10 transition-colors" data-aos="zoom-in">
+          <div class="w-10 h-10 rounded-lg bg-purple-500/30 flex items-center justify-center mb-3">
+            <!-- book icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v12m8-6H4"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xl text-purple-300">Pembelajaran Interaktif</h3>
+          <p class="text-white/70 mt-1">Penjelasan step-by-step, contoh soal, hingga kuis adaptif.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 hover:bg-white/10 transition-colors" data-aos="zoom-in" data-aos-delay="100">
+          <div class="w-10 h-10 rounded-lg bg-blue-500/30 flex items-center justify-center mb-3">
+            <!-- doc icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 7h10M7 11h10M7 15h7"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xl text-purple-300">Asisten Tugas & Riset</h3>
+          <p class="text-white/70 mt-1">Cari referensi, susun makalah, parafrase, dan sitasi otomatis.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 hover:bg-white/10 transition-colors" data-aos="zoom-in" data-aos-delay="200">
+          <div class="w-10 h-10 rounded-lg bg-emerald-500/30 flex items-center justify-center mb-3">
+            <!-- chart icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 19h16M7 10v6m5-10v10m5-6v6"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xl text-purple-300">Analisis Progres</h3>
+          <p class="text-white/70 mt-1">Lihat perkembangan & rekomendasi materi sesuai kebutuhan.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 hover:bg-white/10 transition-colors" data-aos="zoom-in" data-aos-delay="300">
+          <div class="w-10 h-10 rounded-lg bg-pink-500/30 flex items-center justify-center mb-3">
+            <!-- magic icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11 3a1 1 0 011 1v2a1 1 0 01-2 0V4a1 1 0 011-1zm7.071 2.929a1 1 0 010 1.414L16.95 8.464a1 1 0 01-1.414-1.414l1.121-1.121a1 1 0 011.414 0zM21 11a1 1 0 010 2h-2a1 1 0 110-2h2zM6.05 7.05a1 1 0 011.414 0L8.586 8.17A1 1 0 117.172 9.586L6.05 8.464a1 1 0 010-1.414zM4 11a1 1 0 100 2H2a1 1 0 100-2h2zm2.929 7.071a1 1 0 011.414 0l1.121 1.121A1 1 0 016 21.707l-1.121-1.121a1 1 0 010-1.414zM13 18a1 1 0 112 0v2a1 1 0 11-2 0v-2z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xl text-purple-300">Materi & Soal Kustom</h3>
+          <p class="text-white/70 mt-1">Generate materi/soal sesuai topik & tingkat kesulitan.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 hover:bg-white/10 transition-colors" data-aos="zoom-in" data-aos-delay="400">
+          <div class="w-10 h-10 rounded-lg bg-yellow-500/30 flex items-center justify-center mb-3">
+            <!-- device icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17h6M8 21h8M4 7h16M5 3h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xl text-purple-300">Akses Fleksibel</h3>
+          <p class="text-white/70 mt-1">Buka dari HP, tablet, atau laptop—kapan pun, di mana pun.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 hover:bg-white/10 transition-colors" data-aos="zoom-in" data-aos-delay="500">
+          <div class="w-10 h-10 rounded-lg bg-indigo-500/30 flex items-center justify-center mb-3">
+            <!-- shield icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xl text-purple-300">Sesuai Kurikulum</h3>
+          <p class="text-white/70 mt-1">Materi selaras kurikulum & terus diperbarui.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS / PROMO -->
+    <section id="benefits" class="py-12 md:py-16">
+      <div class="glass rounded-2xl p-8 md:p-10">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div data-aos="fade-right">
+            <h2 class="text-3xl md:text-4xl font-bold text-cyan-300">Mengapa Amigo AI pilihan tepat?</h2>
+            <p class="text-white/70 mt-3">Hemat waktu dan tingkatkan hasil belajarmu. Amigo AI dirancang untuk menjawab cepat, akurat, dan mudah dipahami.</p>
+            <ul class="mt-6 space-y-3 text-white/85">
+              <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✔</span> Rangkuman materi kilat & mudah dicerna</li>
+              <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✔</span> Contoh soal + pembahasan lengkap</li>
+              <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✔</span> Referensi & sitasi otomatis untuk karya ilmiah</li>
+              <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✔</span> Bisa minta format: poin, tabel, atau langkah</li>
+            </ul>
+            <div class="mt-8">
+              <a href="https://amigo-ai-one.vercel.app/" target="_blank" class="bg-gradient-to-r from-purple-500 to-blue-500 text-white px-6 py-3 rounded-xl font-semibold shadow-soft hover:scale-105 transition-transform">Coba Sekarang</a>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4" data-aos="fade-left">
+            <div class="glass rounded-xl p-5">
+              <p class="text-4xl font-extrabold grad-text">10x</p>
+              <p class="text-white/70">Lebih cepat memahami materi sulit</p>
+            </div>
+            <div class="glass rounded-xl p-5">
+              <p class="text-4xl font-extrabold grad-text">24/7</p>
+              <p class="text-white/70">Selalu siap bantu kapan pun</p>
+            </div>
+            <div class="glass rounded-xl p-5">
+              <p class="text-4xl font-extrabold grad-text">95%</p>
+              <p class="text-white/70">Pengguna merasa lebih percaya diri</p>
+            </div>
+            <div class="glass rounded-xl p-5">
+              <p class="text-4xl font-extrabold grad-text">5k+</p>
+              <p class="text-white/70">Pelajar & pendidik terbantu</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-12 md:py-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-cyan-300 mb-10" data-aos="fade-up">Kata Mereka</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass rounded-xl p-6" data-aos="flip-left">
+          <p class="italic text-white/85">"Belajar jadi lebih gampang, AI-nya ngerti banget kebutuhan aku!"</p>
+          <div class="mt-4 text-sm text-white/60">Rani — Pelajar SMA</div>
+        </div>
+        <div class="glass rounded-xl p-6" data-aos="flip-left" data-aos-delay="100">
+          <p class="italic text-white/85">"Bantu skripsi banget! Riset & sitasi jadi rapi dan cepat."</p>
+          <div class="mt-4 text-sm text-white/60">Andi — Mahasiswa</div>
+        </div>
+        <div class="glass rounded-xl p-6" data-aos="flip-left" data-aos-delay="200">
+          <p class="italic text-white/85">"Menyusun materi & soal jadi kilat. Kelas jadi lebih efektif."</p>
+          <div class="mt-4 text-sm text-white/60">Bu Sinta — Guru</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING (optional promo info) -->
+    <section id="pricing" class="py-12 md:py-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-cyan-300 mb-10" data-aos="fade-up">Paket Harga</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Starter -->
+        <div class="glass rounded-2xl p-6 flex flex-col" data-aos="zoom-in">
+          <h3 class="text-xl font-semibold text-white">Starter</h3>
+          <p class="text-sm text-white/60 mt-1">Cocok untuk pelajar</p>
+          <p class="text-4xl font-extrabold mt-4">Gratis</p>
+          <ul class="mt-4 space-y-2 text-white/80 text-sm">
+            <li>• Chat dasar</li>
+            <li>• Rangkuman singkat</li>
+            <li>• 10 permintaan/hari</li>
+          </ul>
+          <a href="https://amigo-ai-one.vercel.app/" target="_blank" class="mt-6 bg-white/10 hover:bg-white/20 border border-white/20 text-white px-4 py-2 rounded-xl text-center">Coba</a>
+        </div>
+        <!-- Pro -->
+        <div class="glass rounded-2xl p-6 flex flex-col border-2 border-purple-500/40" data-aos="zoom-in" data-aos-delay="100">
+          <div class="inline-block text-xs px-2 py-1 rounded-full bg-purple-600/40 mb-2">Terpopuler</div>
+          <h3 class="text-xl font-semibold text-white">Pro</h3>
+          <p class="text-sm text-white/60 mt-1">Untuk mahasiswa & intensif</p>
+          <p class="text-4xl font-extrabold mt-4">Rp49K<span class="text-base font-semibold text-white/60">/bln</span></p>
+          <ul class="mt-4 space-y-2 text-white/80 text-sm">
+            <li>• Semua fitur Starter</li>
+            <li>• Parafrase & sitasi</li>
+            <li>• Materi & soal kustom</li>
+            <li>• Tanpa batas wajar</li>
+          </ul>
+          <a href="https://amigo-ai-one.vercel.app/" target="_blank" class="mt-6 bg-gradient-to-r from-purple-500 to-blue-500 text-white px-4 py-2 rounded-xl text-center shadow-soft hover:scale-105 transition-transform">Mulai</a>
+        </div>
+        <!-- Edu -->
+        <div class="glass rounded-2xl p-6 flex flex-col" data-aos="zoom-in" data-aos-delay="200">
+          <h3 class="text-xl font-semibold text-white">Edu (Guru/Institusi)</h3>
+          <p class="text-sm text-white/60 mt-1">Untuk kelas & sekolah</p>
+          <p class="text-4xl font-extrabold mt-4">Hubungi</p>
+          <ul class="mt-4 space-y-2 text-white/80 text-sm">
+            <li>• Dashboard kelas</li>
+            <li>• Analitik progres</li>
+            <li>• Integrasi LMS</li>
+            <li>• Dukungan prioritas</li>
+          </ul>
+          <a href="https://amigo-ai-one.vercel.app/" target="_blank" class="mt-6 bg-white/10 hover:bg-white/20 border border-white/20 text-white px-4 py-2 rounded-xl text-center">Diskusikan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-12 md:py-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-cyan-300 mb-10" data-aos="fade-up">Pertanyaan Umum</h2>
+      <div class="space-y-4 max-w-3xl mx-auto">
+        <details class="glass rounded-xl p-4" data-aos="fade-up">
+          <summary class="cursor-pointer font-semibold text-white">Apakah Amigo AI gratis?</summary>
+          <p class="mt-2 text-white/70">Ada paket gratis untuk kebutuhan dasar. Untuk fitur lanjutan, gunakan paket Pro.</p>
+        </details>
+        <details class="glass rounded-xl p-4" data-aos="fade-up" data-aos-delay="100">
+          <summary class="cursor-pointer font-semibold text-white">Apakah cocok untuk semua jenjang?</summary>
+          <p class="mt-2 text-white/70">Ya. Mulai dari SD, SMP, SMA, hingga perkuliahan & guru.</p>
+        </details>
+        <details class="glass rounded-xl p-4" data-aos="fade-up" data-aos-delay="200">
+          <summary class="cursor-pointer font-semibold text-white">Bisakah membuat soal & kunci jawaban?</summary>
+          <p class="mt-2 text-white/70">Bisa. Kamu juga bisa atur tingkat kesulitan & format soal.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="text-center py-14 md:py-16 bg-gradient-to-r from-purple-700/30 to-blue-700/30 rounded-2xl mb-12" data-aos="zoom-in">
+      <h3 class="text-3xl md:text-4xl font-extrabold mb-3">Siap upgrade cara belajarmu?</h3>
+      <p class="text-white/80 mb-6">Klik tombol di bawah untuk mulai ngobrol dengan Amigo AI sekarang juga.</p>
+      <a href="https://amigo-ai-one.vercel.app/" target="_blank" class="bg-gradient-to-r from-purple-500 to-blue-500 text-white px-8 py-3 rounded-xl font-semibold shadow-soft hover:scale-105 transition-transform">💬 Mulai Chat Sekarang</a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-6 border-t border-white/10">
+    <p class="text-gray-500">© 2025 Amigo AI. Dibuat dengan ❤️. Terhubung ke chatbot resmi.</p>
+  </footer>
+
+  <!-- Floating Chat Button -->
+  <a href="https://amigo-ai-one.vercel.app/" target="_blank"
+     class="fixed bottom-5 right-5 bg-gradient-to-r from-purple-500 to-blue-500 text-white px-4 py-3 rounded-full shadow-soft hover:scale-105 transition-transform z-50">
+     Chat Amigo AI
+  </a>
+
+  <!-- AOS init -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 900, once: true });
+  </script>
+
+  <!-- Preserve your original immediate show for CSS keyframes -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.animate-fade-in, .animate-fade-in-scale, .animate-slide-in-left')
+        .forEach(el => el.style.opacity = '1');
+    });
+  </script>
+</body>
+</html>
+"""
+with open("/mnt/data/index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+"/mnt/data/index.html"
